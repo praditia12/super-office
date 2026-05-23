@@ -1,26 +1,128 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Font Family */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+
+  /* Colors */
+  --color-primary-900: #000929;
+  --color-green-600: #0d903a;
+  --color-bg-50: #f7f7fd;
+  --color-orange-500: #ff852d;
+  --color-red-500: #ff2d2d;
+  --color-purple-100: #e0def7;
+  --color-purple-50: #f6f5fd;
+
+  /* Custom Spacing (px to rem) */
+  --spacing-2px: 2px;
+  --spacing-6px: 6px;
+  --spacing-10px: 10px;
+  --spacing-14px: 14px;
+  --spacing-15px: 15px;
+  --spacing-16px: 16px;
+  --spacing-18px: 18px;
+  --spacing-20px: 20px;
+  --spacing-22px: 22px;
+  --spacing-23px: 23px;
+  --spacing-24px: 24px;
+  --spacing-26px: 26px;
+  --spacing-27px: 27px;
+  ---spacing-28px: 28px;
+  --spacing-30px: 30px;
+  --spacing-32px: 32px;
+  --spacing-33px: 33px;
+  --spacing-34px: 34px;
+  --spacing-36px: 36px;
+  --spacing-38px: 38px;
+  --spacing-40px: 40px;
+  --spacing-44px: 44px;
+  --spacing-48px: 48px;
+  --spacing-50px: 50px;
+  --spacing-57px: 57px;
+  --spacing-60px: 60px;
+  --spacing-70px: 70px;
+  --spacing-71px: 71px;
+  --spacing-72px: 72px;
+  --spacing-93px: 93px;
+  --spacing-100px: 100px;
+  --spacing-120px: 120px;
+  --spacing-140px: 140px;
+  --spacing-150px: 150px;
+  --spacing-200px: 200px;
+  --spacing-230px: 230px;
+  --spacing-240px: 240px;
+  --spacing-280px: 280px;
+  --spacing-300px: 300px;
+  --spacing-392px: 392px;
+  --spacing-400px: 400px;
+  --spacing-434px: 434px;
+  --spacing-450px: 450px;
+  --spacing-500px: 500px;
+  --spacing-550px: 550px;
+  --spacing-650px: 650px;
+  --spacing-700px: 700px;
+  --spacing-720px: 720px;
+  --spacing-930px: 930px;
+  --spacing-1015px: 1015px;
+  --spacing-1130px: 1130px;
+
+  /* Border Radius */
+  --radius-20px: 20px;
+  --radius-23px: 23px;
+  --radius-30px: 30px;
+  --radius-40px: 40px;
+
+  /* Line Heights */
+  --leading-21px: 21px;
+  --leading-24px: 24px;
+  --leading-27px: 27px;
+  --leading-28px: 28px;
+  --leading-30px: 30px;
+  --leading-33px: 33px;
+  --leading-36px: 36px;
+  --leading-38px: 38px;
+  --leading-44px: 44px;
+  --leading-48px: 48px;
+  --leading-57px: 57px;
+  --leading-60px: 60px;
+
+  /* Font Sizes */
+  --text-22px: 22px;
+  --text-28px: 28px;
+  --text-32px: 32px;
+  --text-38px: 38px;
+  --text-40px: 40px;
+  --text-50px: 50px;
+
+  /* Container */
+  --container-1130px: 1130px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  Global Base Styles (menggantikan custom body style di file lama)
+  Di v4, gunakan @layer base atau @apply di dalam @import
+*/
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-primary-900);
+    background-color: var(--color-bg-50);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/*
+  Custom Utilities untuk kasus spesifik yang tidak tercover default Tailwind
+  Contoh: gradient custom dari file lama
+*/
+@layer utilities {
+  .bg-hero-gradient {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 91.83%);
+  }
+
+  .bg-card-gradient {
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0) 49.87%, rgba(0, 0, 0, 0.8) 100%);
+  }
 }
